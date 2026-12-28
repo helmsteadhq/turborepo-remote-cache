@@ -4,7 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["$TURBO_EXTENDS$", "@turborepo-remote-cache/dashboard#build"],
-      "env": ["NITRO_*", "SERVER_PRESET"],
+      "env": ["NITRO_*", "SERVER_PRESET", "CLOUDFLARE_ENV"],
       "inputs": ["$TURBO_EXTENDS$", "!tests/**", "!e2e/**"],
       "outputs": [".output/**", ".wrangler/deploy/config.json"]
     },
