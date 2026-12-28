@@ -60,7 +60,7 @@ set +m
 # Workers that start at once can pick the same internal port.
 wait_for "$base_url"
 set -m
-pnpm exec wrangler dev --port 8788 --inspector-port 9230 --persist-to "$accounts_state" \
+pnpm exec wrangler dev --config .output/server/wrangler.json --port 8788 --inspector-port 9230 --persist-to "$accounts_state" \
   --var TURBO_TOKEN:test-token \
   --var "OIDC_ISSUER:http://127.0.0.1:$provider_port" \
   --var OIDC_CLIENT_ID:cache \
@@ -73,7 +73,7 @@ workers+=($!)
 set +m
 wait_for "$accounts_url"
 set -m
-pnpm exec wrangler dev --port 8790 --inspector-port 9231 --persist-to "$personal_state" \
+pnpm exec wrangler dev --config .output/server/wrangler.json --port 8790 --inspector-port 9231 --persist-to "$personal_state" \
   --var TURBO_TOKEN:test-token \
   --var PERSONAL_SIGN_IN:passkey \
   --var "SETUP_CODE:$setup_code" \

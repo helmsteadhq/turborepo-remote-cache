@@ -4,6 +4,7 @@ import type { CloudflareEnv } from 'srvx';
 
 declare module 'srvx' {
   interface CloudflareEnv {
+    API_ONLY?: string;
     KV_STORE?: KVNamespace;
     R2_STORE?: R2Bucket;
   }

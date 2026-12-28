@@ -4,9 +4,7 @@
   "cacheMaxAge": "7d",
   "globalDependencies": [".nvmrc", "tsconfig.base.json"],
   "remoteCache": {
-    "apiUrl": "https://turbo-cache.adishwar-rishi.com",
-    "teamId": "team_turborepo-remote-cache-cloudflare",
-    "signature": true
+    "enabled": false
   },
   "tasks": {
     "transit": {

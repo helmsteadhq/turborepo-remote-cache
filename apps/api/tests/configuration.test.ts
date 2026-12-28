@@ -11,6 +11,21 @@ const S3 = { S3_BUCKET: 'turborepo-cache', S3_ENDPOINT: 'https://s3.us-east-1.am
 
 const artifact = `/v8/artifacts/${randomHash()}`;
 
+test('API_ONLY hides the dashboard, statistics and cleanup while preserving authenticated caching', async () => {
+  vi.stubEnv('API_ONLY', 'true');
+  for (const path of [
+    '/activity',
+    '/stats',
+    '/api/auth/session',
+    '/internal/delete-expired-objects',
+  ]) {
+    expect((await authorized(path)).status).toBe(404);
+  }
+  expect((await send('/ping')).status).toBe(200);
+  expect((await send('/v8/artifacts/status')).status).toBe(401);
+  expect((await authorized('/v8/artifacts/status')).status).toBe(200);
+});
+
 test.each([
   ['an empty TURBO_TOKEN', { TURBO_TOKEN: '' }, '/v8/artifacts/status', 'TURBO_TOKEN'],
   [

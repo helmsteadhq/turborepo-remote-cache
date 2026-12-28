@@ -23,6 +23,7 @@ const migrateStats = migrateOnce(STATS_SCHEMA);
 
 /** Returns the migrated stats database, or `undefined` when none is configured. */
 export const useStatsDatabase = async () => {
+  if (process.env.API_ONLY === 'true') return undefined;
   let db: Database;
   try {
     db = useDatabase();

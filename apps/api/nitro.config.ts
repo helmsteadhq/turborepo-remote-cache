@@ -3,14 +3,20 @@ import { defineConfig } from 'nitro';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+const apiOnly = process.env.NITRO_API_ONLY === 'true';
+
 export default defineConfig({
   serverDir: './src',
   defaultPreset: 'cloudflare_module',
   compatibilityDate: '2026-12-25',
   errorHandler: './src/error.ts',
   // The dashboard's build, served at the root. Run `pnpm build` at the repository root to build it first.
-  publicAssets: [{ dir: clientDir }],
-  handlers: DASHBOARD_PAGES.map((route) => ({ route, method: 'GET', handler: './src/shell.ts' })),
+  // Nitro serves public assets before application middleware. The API-only
+  // deployment must omit them as well as rejecting the dashboard routes.
+  publicAssets: apiOnly ? [] : [{ dir: clientDir }],
+  handlers: apiOnly
+    ? []
+    : DASHBOARD_PAGES.map((route) => ({ route, method: 'GET', handler: './src/shell.ts' })),
   virtual: {
     // Tests load the server without building the dashboard first.
     '#dashboard-shell': () => {
@@ -29,9 +35,8 @@ export default defineConfig({
     database: true,
     tasks: true,
   },
-  scheduledTasks: {
-    '0 3 * * *': ['cache:delete-expired'],
-  },
+  // Helmstead owns expiry through the bucket's native R2 lifecycle.
+  scheduledTasks: {},
   modules: [
     // Nitro gives Node.js presets a SQLite database and other presets none, so Cloudflare builds use D1.
     (nitro) => {

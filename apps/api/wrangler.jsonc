@@ -3,6 +3,7 @@
   "name": "turborepo-remote-cache",
   "compatibility_date": "2026-12-25",
   "upload_source_maps": true,
+  "assets": { "run_worker_first": true },
   "observability": {
     "enabled": true,
     // Each request records several spans, which cost more to keep than its log entry.
