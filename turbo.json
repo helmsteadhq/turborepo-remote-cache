@@ -4,9 +4,7 @@
   "cacheMaxAge": "7d",
   "globalDependencies": [".nvmrc", "tsconfig.base.json"],
   "remoteCache": {
-    "apiUrl": "https://turbo-cache.helmstead.co",
-    "teamId": "team_helmstead",
-    "signature": true
+    "enabled": false
   },
   "tasks": {
     "transit": {
