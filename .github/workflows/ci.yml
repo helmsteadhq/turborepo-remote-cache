@@ -22,10 +22,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm check
       - run: pnpm codegen:check
-      - run: pnpm build --filter=@turborepo-remote-cache/api...
-        env:
-          CLOUDFLARE_ENV: helmstead
-      - run: pnpm --filter @turborepo-remote-cache/api deploy --dry-run
+      - run: pnpm --filter @turborepo-remote-cache/api build:local
   e2e:
     runs-on: ubuntu-latest
     permissions:

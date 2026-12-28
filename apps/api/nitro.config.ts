@@ -3,7 +3,7 @@ import { defineConfig } from 'nitro';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const apiOnly = process.env.CLOUDFLARE_ENV === 'helmstead';
+const apiOnly = process.env.NITRO_API_ONLY === 'true';
 
 export default defineConfig({
   serverDir: './src',

@@ -5,25 +5,10 @@ description: Deploy Turborepo Remote Cache to Cloudflare Workers via one-click d
 
 The default Worker stores artifacts in R2 and [dashboard](/dashboard) statistics in D1. Use the [quickstart](/get-started) to connect your first project, or follow the steps below to deploy with Wrangler and automate updates from Git.
 
-## Helmstead deployment
+## Helmstead build cache
 
-This fork is based on upstream API 5.5.0, commit
-`4fbfab9da3a7315106b746c4e1892b0127432d23`. Deploy with
-`pnpm run deploy`. This first builds the API with `CLOUDFLARE_ENV=helmstead`
-and then selects the generated Wrangler config explicitly: automatic config redirection does
-not support named environments in this Nitro/Wrangler version.
-
-The `helmstead` environment serves `turbo-cache.helmstead.co` and binds the
-private `helmstead-turbo-cache` R2 bucket. Pulumi in `helmsteadhq/mono` owns the
-bucket and its 30-day lifecycle; Nitro schedules are disabled. No D1 binding is
-installed. The production build omits dashboard assets, which Nitro otherwise
-serves before middleware. `API_ONLY=true` permits only `/ping` and `/v8/*`;
-dashboard routes and statistics return 404.
-
-Set the environment's `TURBO_TOKEN` with Wrangler. Clients use this bearer token
-and a separate `TURBO_REMOTE_CACHE_SIGNATURE_KEY`; the signing key stays on the
-clients. Deploy from an explicitly reviewed fork commit, never a floating
-upstream branch.
+Helmstead runs this fork [inside its build process](/deploy/node#helmstead-build-cache),
+on loopback only. There is no deployed cache Worker or public cache hostname.
 
 <a id="before-you-begin" />
 

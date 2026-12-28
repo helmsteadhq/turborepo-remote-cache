@@ -7,9 +7,10 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:local": "NITRO_PRESET=node_middleware NITRO_API_ONLY=true pnpm -w build --filter=@turborepo-remote-cache/api... && cp scripts/local-server.mjs .output/server/local-server.mjs && cp ../../LICENSE .output/LICENSE",
     "codegen": "wrangler types",
     "codegen:check": "wrangler types --check",
-    "deploy": "CLOUDFLARE_ENV=helmstead pnpm -w build --filter=@turborepo-remote-cache/api... && wrangler deploy --config .output/server/wrangler.json --env helmstead",
+    "deploy": "wrangler deploy --config .output/server/wrangler.json",
     "dev": "vite dev",
     "preview": "wrangler dev --config .output/server/wrangler.json --port 8787 --var TURBO_TOKEN:test-token --var TURBO_READ_TOKEN:test-read-token",
     "start": "node .output/server/index.mjs",

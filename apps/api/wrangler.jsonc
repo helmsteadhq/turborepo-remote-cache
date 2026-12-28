@@ -32,22 +32,7 @@
       "binding": "STATS_DB",
       "database_name": "turborepo-cache-stats"
     }
-  ],
-  "env": {
-    "helmstead": {
-      "name": "helmstead-turbo-cache",
-      "workers_dev": false,
-      "preview_urls": false,
-      "routes": [{ "pattern": "turbo-cache.helmstead.co", "custom_domain": true }],
-      "vars": {
-        "BUCKET_OBJECT_EXPIRATION_HOURS": 720,
-        "API_ONLY": "true"
-      },
-      "r2_buckets": [{ "binding": "R2_STORE", "bucket_name": "helmstead-turbo-cache" }],
-      "d1_databases": [],
-      "triggers": { "crons": [] }
-    }
-  }
+  ]
   // Bind a KV namespace to store artifacts in KV instead. KV wins when both are bound.
   // "kv_namespaces": [{ "binding": "KV_STORE", "id": "<namespace id>" }]
 }
