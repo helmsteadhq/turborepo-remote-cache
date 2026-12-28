@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "build:local": "NITRO_PRESET=node_middleware NITRO_API_ONLY=true pnpm -w build --filter=@turborepo-remote-cache/api... && cp scripts/local-server.mjs .output/server/local-server.mjs && cp ../../LICENSE .output/LICENSE",
+    "build:local": "node -e \"require('node:fs').rmSync('.output', { recursive: true, force: true })\" && NITRO_PRESET=node_middleware NITRO_API_ONLY=true pnpm -w build --filter=@turborepo-remote-cache/api... && cp scripts/local-server.mjs .output/server/local-server.mjs && cp ../../LICENSE .output/LICENSE",
     "codegen": "wrangler types",
     "codegen:check": "wrangler types --check",
     "deploy": "wrangler deploy --config .output/server/wrangler.json",

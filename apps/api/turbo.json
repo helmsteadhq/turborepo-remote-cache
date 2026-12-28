@@ -6,7 +6,7 @@
       "dependsOn": ["$TURBO_EXTENDS$", "@turborepo-remote-cache/dashboard#build"],
       "env": ["NITRO_*", "SERVER_PRESET"],
       "inputs": ["$TURBO_EXTENDS$", "!tests/**", "!e2e/**"],
-      "outputs": [".output/**", ".wrangler/deploy/config.json"]
+      "outputs": [".output/**", "!.output/server/.wrangler/**", ".wrangler/deploy/config.json"]
     },
     "test": {
       "env": ["CONTRACT_BASE_URL"],
