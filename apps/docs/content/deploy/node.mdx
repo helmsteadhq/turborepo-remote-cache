@@ -19,8 +19,9 @@ tar --exclude='*.map' -czf helmstead-cache-node.tar.gz -C apps/api/.output .
 ```
 
 Attach that archive to a release of the reviewed fork commit. The frontend
-pins the release URL and SHA-256, extracts it into a temporary directory, and
-forks `server/local-server.mjs`. The child listens only on `127.0.0.1`, reports
+uses the release URL as its `@helmstead/turbo-cache` dev dependency. pnpm verifies
+the lockfile integrity and installs it alongside the other build dependencies.
+The frontend forks the installed `server/local-server.mjs`. The child listens only on `127.0.0.1`, reports
 its ephemeral port through Node IPC and exits when its parent disconnects.
 No public Worker, DNS record or inbound network access is needed.
 The local build clears the output directory before compiling or restoring it,
